@@ -11,7 +11,7 @@
 // CameraProviderExtension.h in frameworks/av) after the HAL has switched the torch on or off.
 //
 // Level 1 is the HAL's own torch and is left alone unless high was applied before. Level 2 is
-// written to the LED node and is held for at most kHighLimit, then the torch drops back to low.
+// written to the LED node and stays until the torch is switched off or the level is changed.
 
 #define LOG_TAG "CameraProviderExtensionSpring"
 
@@ -23,10 +23,7 @@
 #include <string.h>
 #include <unistd.h>
 
-#include <chrono>
-#include <condition_variable>
 #include <mutex>
-#include <thread>
 
 namespace {
 
@@ -37,15 +34,10 @@ constexpr int32_t kLevelHigh = 2;
 constexpr int32_t kDefaultLevel = kLevelLow;
 constexpr int32_t kMaxLevel = kLevelHigh;
 
-// The high level may be the flash current of the LED. Never hold it for long.
-constexpr std::chrono::seconds kHighLimit(30);
-
 std::mutex gLock;
-std::condition_variable gCancel;
 bool gTorchOn = false;
 int32_t gLevel = kDefaultLevel;
 bool gHighApplied = false;
-uint64_t gGeneration = 0;
 
 bool writeNode(int value) {
     int fd = open(kTorchNode, O_WRONLY | O_CLOEXEC);
@@ -63,26 +55,6 @@ bool writeNode(int value) {
         return false;
     }
     return true;
-}
-
-// Drops high back to low when it was not changed within kHighLimit. gLock must not be held.
-void startHighWatchdog(uint64_t generation) {
-    std::thread([generation]() {
-        std::unique_lock<std::mutex> lock(gLock);
-        gCancel.wait_for(lock, kHighLimit, [generation]() { return gGeneration != generation; });
-        if (gGeneration != generation || !gHighApplied || !gTorchOn) {
-            return;
-        }
-        ALOGW("High torch held for %lld s, dropping back to low",
-                static_cast<long long>(kHighLimit.count()));
-        if (!writeNode(kLevelLow)) {
-            writeNode(0);
-            gTorchOn = false;
-        }
-        gHighApplied = false;
-        gLevel = kLevelLow;
-        gGeneration++;
-    }).detach();
 }
 
 }  // anonymous namespace
@@ -111,10 +83,6 @@ int32_t getTorchStrengthLevelExt() {
 void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
     std::lock_guard<std::mutex> lock(gLock);
 
-    // Any change cancels a running high watchdog.
-    uint64_t generation = ++gGeneration;
-    gCancel.notify_all();
-
     if (!enabled) {
         gTorchOn = false;
         gLevel = kDefaultLevel;
@@ -133,8 +101,6 @@ void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
         if (writeNode(kLevelHigh)) {
             gHighApplied = true;
             gLevel = kLevelHigh;
-            // The watchdog thread takes gLock, which is released when this function returns.
-            startHighWatchdog(generation);
         } else {
             gLevel = kLevelLow;
         }
