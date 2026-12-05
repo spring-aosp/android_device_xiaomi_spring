@@ -1,0 +1,4 @@
+type vendor_sysfs_spring_charging_speed, fs_type, sysfs_type;
+
+allow vendor_init vendor_sysfs_spring_charging_speed:file setattr;
+allow hal_lineage_health_default vendor_sysfs_spring_charging_speed:file rw_file_perms;

@@ -9,6 +9,31 @@ soong_namespace {
     ],
 }
 
+cc_binary {
+    name: "vendor.lineage.health-service.spring",
+    overrides: ["vendor.lineage.health-service.default"],
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["health/vendor.lineage.health-service.spring.rc"],
+    vintf_fragments: ["health/vendor.lineage.health-service.spring.xml"],
+    srcs: [
+        "health/ChargingControl.cpp",
+        "health/service.cpp",
+    ],
+    include_dirs: ["hardware/lineage/interfaces/health/aidl/default"],
+    cflags: [
+        "-DHEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE",
+        "-DHEALTH_CHARGING_CONTROL_CHARGING_PATH=\"/sys/class/qcom-battery/input_suspend\"",
+        "-DHEALTH_CHARGING_CONTROL_CHARGING_ENABLED=\"0\"",
+        "-DHEALTH_CHARGING_CONTROL_CHARGING_DISABLED=\"1\"",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "vendor.lineage.health-V2-ndk",
+    ],
+}
+
 install_symlink {
     name: "firmware_wlanmdsp.otaupdate_symlink",
     vendor: true,
