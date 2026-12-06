@@ -28,10 +28,6 @@ genfscon sysfs /devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,
 genfscon sysfs /devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,usb-pdphy@1700/extcon u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:bolero-codec/wcd937x-codec/extcon u:object_r:sysfs_extcon:s0
 
-# Wired charging speed control.
-genfscon sysfs /class/qcom-battery/restrict_chg u:object_r:vendor_sysfs_spring_charging_speed:s0
-genfscon sysfs /class/qcom-battery/restrict_cur u:object_r:vendor_sysfs_spring_charging_speed:s0
-
 # The camera service writes the torch LED brightness (0 off, 1 low, 2 high).
 genfscon sysfs /devices/virtual/leds/led:torch/brightness u:object_r:sysfs_torch_led:s0
 
