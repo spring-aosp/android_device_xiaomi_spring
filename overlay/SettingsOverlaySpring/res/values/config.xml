@@ -32,4 +32,14 @@
         <item>Saturated</item>
         <item>Adaptive</item>
     </string-array>
+
+    <!-- Must match config_color_mode_options_strings above (same length and order).
+         SettingsGoogle (GApps builds) ships a 5-item values array, so it has to be
+         overridden here too or Display settings crashes with "unequal length". -->
+    <integer-array name="config_color_mode_options_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </integer-array>
 </resources>
