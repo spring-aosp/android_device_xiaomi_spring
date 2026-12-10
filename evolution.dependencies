@@ -1,0 +1,92 @@
+[
+  {
+    "repository": "LineageOS/android_hardware_xiaomi",
+    "target_path": "hardware/xiaomi",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "atom7890/android_vendor_xiaomi_spring",
+    "target_path": "vendor/xiaomi/spring",
+    "remote": "github-non-los",
+    "branch": "17-miui-camera"
+  },
+  {
+    "repository": "atom7890/android_vendor_xiaomi_spring-miuicamera",
+    "target_path": "vendor/xiaomi/spring-miuicamera",
+    "remote": "github-non-los",
+    "branch": "17"
+  },
+  {
+    "repository": "atom7890/packages_apps_FastCharge",
+    "target_path": "packages/apps/FastCharge",
+    "remote": "github-non-los",
+    "branch": "17"
+  },
+  {
+    "repository": "atom7890/packages_apps_DolbyUI",
+    "target_path": "packages/apps/DolbyUI",
+    "remote": "github-non-los",
+    "branch": "17"
+  },
+  {
+    "repository": "atom7890/hardware_dolby",
+    "target_path": "hardware/dolby",
+    "remote": "github-non-los",
+    "branch": "17"
+  },
+  {
+    "repository": "atom7890/android_device_xiaomi_spring-miuicamera",
+    "target_path": "device/xiaomi/spring-miuicamera",
+    "remote": "github-non-los",
+    "branch": "17"
+  },
+  {
+    "repository": "Niyush-04/android_device_xiaomi_spring-kernel",
+    "target_path": "device/xiaomi/spring-kernel",
+    "remote": "gitlab",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "spring4ever/android_vendor_qcom_opensource_agm",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/audio/agm",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  },
+  {
+    "repository": "spring4ever/android_vendor_qcom_opensource_audioreach-graphservices",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/audio/graphservices",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  },
+  {
+    "repository": "spring4ever/android_vendor_qcom_opensource_arpal-lx",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/audio/pal",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  },
+  {
+    "repository": "spring4ever/android_hardware_qcom_audio-ar",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/audio/primary-hal",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  },
+  {
+    "repository": "spring4ever/android_hardware_qcom_display",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/display",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  },
+  {
+    "repository": "spring4ever/android_vendor_qcom_opensource_dataipa",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/dataipa",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  },
+  {
+    "repository": "spring4ever/android_vendor_qcom_opensource_data-ipa-cfg-mgr",
+    "target_path": "hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0-caf-sm6375-6.1"
+  }
+]
