@@ -269,6 +269,7 @@ PRODUCT_PACKAGES += \
     SettingsOverlaySpring \
     SystemUIOverlaySpring \
     TelephonyOverlaySpring \
+    UpdaterOverlaySpring \
     WifiOverlaySpring
 
 PRODUCT_PACKAGES += \
