@@ -109,7 +109,17 @@ bool validRequest(uint32_t backend, const std::vector<uint8_t>& payload) {
     return true;
 }
 
-std::vector<uint8_t> encodeVendorRequest(uint32_t backend, const std::vector<uint8_t>& payload) {
+// KeyMint 3 TAs (spring) answer the V2 CSR at 0x3125 and return UNIMPLEMENTED (-100) for
+// 0x3122, which older TAs still use. The vendor HAL has both with an identical request body.
+constexpr int32_t kUnimplemented = -100;
+
+std::vector<uint32_t> commandsFor(uint32_t backend) {
+    if (backend == 2) return {0x3125, 0x3122};
+    return {0x311e};
+}
+
+std::vector<uint8_t> encodeVendorRequest(uint32_t backend, const std::vector<uint8_t>& payload,
+                                         uint32_t vendorCommand = 0) {
     auto body = payload;
     if (backend == 1) {
         auto item = decode(payload);
@@ -120,7 +130,8 @@ std::vector<uint8_t> encodeVendorRequest(uint32_t backend, const std::vector<uin
                 .add(58, map.get(58)->clone()).encode();
     }
     std::vector<uint8_t> request(4 + body.size());
-    uint32_t command = htole32(backend == 2 ? 0x3122 : 0x311e);
+    if (!vendorCommand) vendorCommand = backend == 2 ? 0x3122 : 0x311e;
+    uint32_t command = htole32(vendorCommand);
     memcpy(request.data(), &command, 4);
     memcpy(request.data() + 4, body.data(), body.size());
     return request;
@@ -142,21 +153,26 @@ void vendorRequest(int fd, uint32_t backend, const std::vector<uint8_t>& payload
     // Observed vendor ABI: 0x40-byte object, security level 1 (TEE).
     alignas(16) std::array<uint8_t, 0x40> object{};
     construct(object.data(), 1);
-    auto request = encodeVendorRequest(backend, payload);
     std::vector<uint8_t> response(kBufferSize);
-    int32_t sentinel = INT32_MIN;
-    memcpy(response.data(), &sentinel, 4);
-    int status = sendCommand(object.data(), request.data(), request.size(),
+    int status = 0;
+    int32_t result = 0;
+    uint32_t size = 0;
+    for (uint32_t command : commandsFor(backend)) {
+        auto request = encodeVendorRequest(backend, payload, command);
+        int32_t sentinel = INT32_MIN;
+        memcpy(response.data(), &sentinel, 4);
+        status = sendCommand(object.data(), request.data(), request.size(),
                              response.data(), response.size());
+        if (status != 0) break;
+        memcpy(&result, response.data(), 4);
+        memcpy(&size, response.data() + 4, 4);
+        result = static_cast<int32_t>(le32toh(static_cast<uint32_t>(result)));
+        size = le32toh(size);
+        if (result != kUnimplemented) break;
+    }
     destroy(object.data());
     dlclose(library);
     if (status != 0) return reply(fd, TRANSPORT, status);
-    int32_t result;
-    uint32_t size;
-    memcpy(&result, response.data(), 4);
-    memcpy(&size, response.data() + 4, 4);
-    result = static_cast<int32_t>(le32toh(static_cast<uint32_t>(result)));
-    size = le32toh(size);
     if (result != 0) return reply(fd, REJECTED, result);
     if (size == 0 || size > kBufferSize - 8) return reply(fd, TRANSPORT, 0);
     reply(fd, OK, 0, {response.begin() + 8, response.begin() + 8 + size});
