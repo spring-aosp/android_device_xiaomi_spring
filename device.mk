@@ -45,6 +45,10 @@ PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
 
+# Device-specific settings
+PRODUCT_PACKAGES += \
+    XiaomiParts
+
 # API levels
 BOARD_SHIPPING_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 35

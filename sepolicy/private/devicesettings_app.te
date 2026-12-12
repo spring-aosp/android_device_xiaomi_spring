@@ -1,0 +1,32 @@
+# XiaomiParts: thermal profiles, display saturation and clear speaker.
+type devicesettings_app, domain, coredomain;
+typeattribute devicesettings_app mlstrustedsubject;
+app_domain(devicesettings_app)
+
+binder_use(devicesettings_app)
+
+allow devicesettings_app {
+  activity_service
+  activity_task_service
+  app_api_service
+  audioserver_service
+  audio_service
+  device_state_service
+  drmserver_service
+  mediaextractor_service
+  mediametrics_service
+  mediaserver_service
+  media_session_service
+  permission_checker_service
+  statusbar_service
+  surfaceflinger_service
+  thermal_service
+}:service_manager find;
+
+# Preferences in /data/data
+allow devicesettings_app system_app_data_file:dir create_dir_perms;
+allow devicesettings_app system_app_data_file:{ file lnk_file } create_file_perms;
+
+# Thermal profile: /sys/class/thermal/thermal_message/sconfig
+allow devicesettings_app sysfs_thermal:dir r_dir_perms;
+allow devicesettings_app sysfs_thermal:{ file lnk_file } rw_file_perms;
