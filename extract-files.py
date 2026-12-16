@@ -46,6 +46,9 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml': blob_fixup()
         .regex_replace(r'(?s)^.*?(?=<manifest)', ''),
+    # Load the touch proximity sub-HAL first, so its sensor is the default proximity sensor
+    'vendor/etc/sensors/hals.conf': blob_fixup()
+        .regex_replace(r'\A(?!sensors\.touch\.proximity\.spring\.so)', 'sensors.touch.proximity.spring.so\n'),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
