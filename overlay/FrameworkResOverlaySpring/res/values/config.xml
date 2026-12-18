@@ -329,6 +329,121 @@
         <item>4095</item>
     </integer-array>
 
+    <!-- The values above are 12-bit backlight steps (0..4095) from the stock config. The framework reads
+         config_autoBrightnessLcdBacklightValues as 0..255 and clamps, so at 0 lux it gave about 80 nits
+         and full brightness from 25 lux. These are the same curve in nits (through the 5.6/700/850 nit
+         map in displayconfig); the framework prefers them when they are defined. -->
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>8.0</item>
+        <item>9.0</item>
+        <item>10.0</item>
+        <item>26.7</item>
+        <item>35.2</item>
+        <item>46.1</item>
+        <item>50.5</item>
+        <item>64.5</item>
+        <item>82.5</item>
+        <item>106.0</item>
+        <item>115.9</item>
+        <item>117.3</item>
+        <item>117.3</item>
+        <item>117.3</item>
+        <item>118.6</item>
+        <item>118.6</item>
+        <item>118.6</item>
+        <item>120.0</item>
+        <item>120.0</item>
+        <item>121.4</item>
+        <item>121.4</item>
+        <item>121.4</item>
+        <item>121.4</item>
+        <item>123.1</item>
+        <item>123.1</item>
+        <item>124.4</item>
+        <item>127.1</item>
+        <item>128.5</item>
+        <item>129.9</item>
+        <item>132.6</item>
+        <item>134.0</item>
+        <item>137.0</item>
+        <item>138.4</item>
+        <item>141.1</item>
+        <item>142.5</item>
+        <item>143.8</item>
+        <item>147.9</item>
+        <item>149.3</item>
+        <item>150.6</item>
+        <item>153.7</item>
+        <item>155.1</item>
+        <item>157.8</item>
+        <item>159.2</item>
+        <item>161.9</item>
+        <item>164.6</item>
+        <item>193.9</item>
+        <item>221.8</item>
+        <item>249.7</item>
+        <item>288.9</item>
+        <item>318.2</item>
+        <item>361.4</item>
+        <item>393.4</item>
+        <item>414.2</item>
+        <item>517.3</item>
+        <item>560.6</item>
+        <item>583.7</item>
+        <item>606.9</item>
+        <item>623.2</item>
+        <item>638.6</item>
+        <item>654.0</item>
+        <item>669.4</item>
+        <item>684.7</item>
+        <item>700.0</item>
+        <item>711.2</item>
+        <item>715.0</item>
+        <item>718.7</item>
+        <item>722.5</item>
+        <item>726.3</item>
+        <item>730.0</item>
+        <item>733.0</item>
+        <item>736.0</item>
+        <item>739.0</item>
+        <item>742.0</item>
+        <item>745.0</item>
+        <item>748.0</item>
+        <item>750.9</item>
+        <item>753.9</item>
+        <item>756.9</item>
+        <item>759.9</item>
+        <item>761.5</item>
+        <item>762.9</item>
+        <item>764.5</item>
+        <item>765.9</item>
+        <item>767.5</item>
+        <item>768.9</item>
+        <item>770.5</item>
+        <item>771.9</item>
+        <item>773.5</item>
+        <item>774.9</item>
+        <item>776.4</item>
+        <item>777.9</item>
+        <item>779.4</item>
+        <item>780.9</item>
+        <item>782.4</item>
+        <item>790.0</item>
+        <item>794.9</item>
+        <item>799.9</item>
+        <item>804.9</item>
+        <item>809.9</item>
+        <item>814.9</item>
+        <item>819.9</item>
+        <item>824.2</item>
+        <item>828.5</item>
+        <item>832.8</item>
+        <item>837.0</item>
+        <item>841.3</item>
+        <item>845.6</item>
+        <item>850.0</item>
+    </array>
+
     <!-- Array of ambient lux threshold values. This is used for determining hysteresis constraint
          values by calculating the index to use for lookup and then setting the constraint value
          to the corresponding value of the array. The new brightening hysteresis constraint value
