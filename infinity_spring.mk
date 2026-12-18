@@ -26,8 +26,8 @@ PRODUCT_MODEL := 25057RN09G
 PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="spring_global-user 16 BP2A.250605.031.A3 16OS3.1.260915.200026040.QCPEGL.S release-keys" \
-    BuildFingerprint=Xiaomi/spring_global/spring:16/BP2A.250605.031.A3/16OS3.1.260915.200026040.QCPEGL.S:user/release-keys \
+    BuildDesc="spring_global-user 16 BP2A.250605.031.A3 16OS3.1.261203.225419201.QCPEGL.S release-keys" \
+    BuildFingerprint=Redmi/spring_global/spring:16/BP2A.250605.031.A3/16OS3.1.261203.225419201.QCPEGL.S:user/release-keys \
     DeviceName=spring \
     DeviceProduct=spring_global
 
