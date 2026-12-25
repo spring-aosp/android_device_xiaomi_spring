@@ -20,6 +20,7 @@ allow devicesettings_app {
   permission_checker_service
   statusbar_service
   surfaceflinger_service
+  theme_engine_service
   thermal_service
 }:service_manager find;
 
