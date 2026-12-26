@@ -2991,4 +2991,23 @@
     <carrier_config mcc="999">
         <boolean name="is_private_network" value="true" />
     </carrier_config>
+    <!-- VoNR: Jio -->
+    <carrier_config cid="2018">
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
+    <!-- VoNR: Airtel -->
+    <carrier_config cid="1961">
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
+    <!-- VoNR: Vi (Idea) -->
+    <carrier_config cid="802">
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
+    <!-- VoNR: Vi (Vodafone) -->
+    <carrier_config cid="1963">
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
+    <carrier_config cid="2378">
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
 </carrier_config_list>
