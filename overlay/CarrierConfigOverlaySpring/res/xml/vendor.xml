@@ -2991,9 +2991,14 @@
     <carrier_config mcc="999">
         <boolean name="is_private_network" value="true" />
     </carrier_config>
-    <!-- VoNR: Jio -->
+    <!-- VoNR: Jio, plus 5G+ icon on its n28 and n78 bands -->
     <carrier_config cid="2018">
         <boolean name="vonr_enabled_bool" value="true" />
+        <string name="5g_icon_configuration_string">connected_mmwave:5G_Plus,connected:5G,connected_rrc_idle:5G,not_restricted_rrc_idle:5G,not_restricted_rrc_con:5G</string>
+        <int-array name="additional_nr_advanced_bands_int_array" num="2">
+            <item value="28" />
+            <item value="78" />
+        </int-array>
     </carrier_config>
     <!-- VoNR: Airtel -->
     <carrier_config cid="1961">
