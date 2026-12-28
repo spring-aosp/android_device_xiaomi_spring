@@ -397,6 +397,7 @@ PRODUCT_PACKAGES += \
     libwifi-hal \
     libwifi-hal-ctrl \
     libwifi-hal-qcom \
+    WCNSS_qcom_cfg_ht40.ini \
     wpa_cli \
     wpa_supplicant \
     wpa_supplicant.conf

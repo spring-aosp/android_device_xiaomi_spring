@@ -22,3 +22,19 @@ install_symlink {
     symlink_target: "/odm/etc/wifi/WCNSS_qcom_cfg.ini",
     device_specific: true,
 }
+
+// The default Wi-Fi configuration with 40 MHz on 2.4 GHz turned on
+genrule {
+    name: "gen_WCNSS_qcom_cfg_ht40.ini",
+    srcs: ["configs/wifi/WCNSS_qcom_cfg.ini"],
+    out: ["WCNSS_qcom_cfg_ht40.ini"],
+    cmd: "sed 's/^gChannelBondingMode24GHz=0$$/gChannelBondingMode24GHz=1/' $(in) > $(out)",
+}
+
+prebuilt_etc {
+    name: "WCNSS_qcom_cfg_ht40.ini",
+    src: ":gen_WCNSS_qcom_cfg_ht40.ini",
+    filename: "WCNSS_qcom_cfg_ht40.ini",
+    sub_dir: "wifi",
+    device_specific: true,
+}

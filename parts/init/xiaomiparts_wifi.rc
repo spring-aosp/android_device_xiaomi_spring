@@ -1,0 +1,4 @@
+# 40 MHz on 2.4 GHz switched on in XiaomiParts: mount the 40 MHz configuration
+# over the default one before the Wi-Fi driver reads it.
+on early-boot && property:persist.sys.xiaomiparts.wifi_ht40=true
+    mount none /odm/etc/wifi/WCNSS_qcom_cfg_ht40.ini /odm/etc/wifi/WCNSS_qcom_cfg.ini bind

@@ -52,7 +52,15 @@ android_app {
 
     required: [
         "privapp_whitelist_org.lineageos.settings.xml",
+        "xiaomiparts_wifi.rc",
     ],
+}
+
+prebuilt_etc {
+    name: "xiaomiparts_wifi.rc",
+    src: "init/xiaomiparts_wifi.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
 }
 
 prebuilt_etc {

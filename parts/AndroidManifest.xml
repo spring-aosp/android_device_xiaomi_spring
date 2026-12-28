@@ -65,6 +65,17 @@
             android:authorities="org.lineageos.settings.summary"
             android:exported="true" />
 
+        <!-- Wi-Fi channel width switch -->
+        <provider
+            android:name=".wifi.WifiEntriesProvider"
+            android:authorities="org.lineageos.settings.wifi"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+        </provider>
+
         <receiver
             android:name=".Startup"
             android:exported="false">

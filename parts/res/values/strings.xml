@@ -58,6 +58,10 @@
     <string name="saturation_footer_summary">Changing the color mode in display settings will
           override the saturation level, requiring it to be reapplied.</string>
 
+    <!-- Wi-Fi channel width -->
+    <string name="wifi_ht40_title">40 MHz on 2.4 GHz Wi-Fi</string>
+    <string name="wifi_ht40_summary">Faster if the router supports it. Restart to apply.</string>
+
     <!-- Image preview -->
     <string name="image_preview_content_description">Preview</string>
     <string name="image_preview_next_page_content_description">Next</string>

@@ -6,3 +6,6 @@ ro.miui.customized.region u:object_r:build_prop:s0 exact string
 
 # Legacy audio tuning capability probe. Leave the existing/default value unchanged.
 sixth.tuning.func u:object_r:audio_config_prop:s0 exact string
+
+# XiaomiParts Wi-Fi channel width switch
+persist.sys.xiaomiparts.wifi_ht40 u:object_r:xiaomiparts_wifi_prop:s0 exact bool
