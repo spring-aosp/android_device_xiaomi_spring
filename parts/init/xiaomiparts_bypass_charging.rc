@@ -1,0 +1,8 @@
+# Bypass charging switch in XiaomiParts. The value is hexadecimal: the upper part is
+# the battery level (0x1e, 30%) above which the charger stops charging the battery
+# and the phone runs from the cable, 0x11 turns the mode on and 0x10 turns it off.
+on property:sys.xiaomiparts.bypass_charging=true
+    write /sys/class/qcom-battery/smart_chg 1e0011
+
+on property:sys.xiaomiparts.bypass_charging=false
+    write /sys/class/qcom-battery/smart_chg 10

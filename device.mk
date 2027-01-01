@@ -182,7 +182,7 @@ PRODUCT_COPY_FILES += \
 
 # Health
 PRODUCT_PACKAGES += \
-    android.hardware.health-service.qti \
+    android.hardware.health-service.spring \
     android.hardware.health-service.qti_recovery \
     charger_res_images_vendor
 
@@ -271,6 +271,7 @@ PRODUCT_PACKAGES += \
     LineageSettingsProviderOverlaySpring \
     NfcOverlaySpring \
     SettingsOverlaySpring \
+    SystemUIBypassOverlaySpring \
     SystemUIOverlaySpring \
     TelephonyOverlaySpring \
     WifiOverlaySpring

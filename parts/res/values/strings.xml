@@ -62,6 +62,12 @@
     <string name="wifi_ht40_title">40 MHz on 2.4 GHz Wi-Fi</string>
     <string name="wifi_ht40_summary">Faster if the router supports it. Restart to apply.</string>
 
+    <!-- Bypass charging -->
+    <string name="bypass_charging_title">Bypass charging</string>
+    <string name="bypass_charging_summary">Above 30%, run from the charger without charging the battery. Turns off after a restart.</string>
+    <string name="bypass_charging_notification_title">Bypass charging is on</string>
+    <string name="bypass_charging_notification_text">Above 30% the battery is not charged.</string>
+
     <!-- Image preview -->
     <string name="image_preview_content_description">Preview</string>
     <string name="image_preview_next_page_content_description">Next</string>

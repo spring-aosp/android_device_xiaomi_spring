@@ -37,6 +37,7 @@
 
 # Fingerprint
 /dev/goodix_fp u:object_r:vendor_fingerprint_device:s0
+/vendor/bin/hw/android\.hardware\.health-service\.spring u:object_r:hal_health_default_exec:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi u:object_r:hal_fingerprint_default_exec:s0
 /data/vendor/fpc(/.*)? u:object_r:fingerprint_vendor_data_file:s0
 /sys/devices/platform/soc/soc:fpc1020(/.*?) u:object_r:vendor_sysfs_fps_attr:s0

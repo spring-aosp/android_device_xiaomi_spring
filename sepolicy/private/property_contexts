@@ -9,3 +9,6 @@ sixth.tuning.func u:object_r:audio_config_prop:s0 exact string
 
 # XiaomiParts Wi-Fi channel width switch
 persist.sys.xiaomiparts.wifi_ht40 u:object_r:xiaomiparts_wifi_prop:s0 exact bool
+
+# XiaomiParts bypass charging switch
+sys.xiaomiparts.bypass_charging u:object_r:xiaomiparts_charging_prop:s0 exact bool

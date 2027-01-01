@@ -76,6 +76,17 @@
             </intent-filter>
         </provider>
 
+        <!-- Bypass charging switch -->
+        <provider
+            android:name=".charging.ChargingEntriesProvider"
+            android:authorities="org.lineageos.settings.charging"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+        </provider>
+
         <receiver
             android:name=".Startup"
             android:exported="false">

@@ -27,6 +27,7 @@ import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
 
+import org.lineageos.settings.charging.BypassLockScreenText;
 import org.lineageos.settings.thermal.ThermalUtils;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
@@ -51,6 +52,7 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         try {
             // Start necessary services
             startServices(context);
+            BypassLockScreenText.update(context);
         } catch (Exception e) {
             Log.e(TAG, "Error during locked boot completed processing", e);
         }
