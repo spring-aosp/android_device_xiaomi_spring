@@ -154,16 +154,16 @@ private constructor(
         @StringRes val label: Int,
     ) {
         // sconfig indices on spring (SM6375), India region; read from mi_thermald on the device.
-        // Spring has no browser-specific config, so Browser keeps the boot default (mgame).
+        // Spring has no browser-specific config, so Browser uses the default (normal).
         BENCHMARK(0, "6", "thermal.benchmark=", R.string.thermal_benchmark), // nolimits
-        BROWSER(1, "19", "thermal.browser=", R.string.thermal_browser), // mgame
+        BROWSER(1, "0", "thermal.browser=", R.string.thermal_browser), // normal
         CAMERA(2, "15", "thermal.camera=", R.string.thermal_camera), // camera
         DIALER(3, "5", "thermal.dialer=", R.string.thermal_dialer), // phone
         GAMING(4, "19", "thermal.gaming=", R.string.thermal_gaming), // mgame (identical to tgame on spring)
         NAVIGATION(5, "10", "thermal.navigation=", R.string.thermal_navigation), // navigation
         VIDEOCALL(6, "14", "thermal.streaming=", R.string.thermal_streaming), // videochat
         VIDEO(7, "11", "thermal.video=", R.string.thermal_video), // video
-        DEFAULT(8, "19", "thermal.default=", R.string.thermal_default), // mgame, as init sets at boot
+        DEFAULT(8, "0", "thermal.default=", R.string.thermal_default), // normal, as init sets at boot
     }
 
     companion object {
@@ -172,7 +172,7 @@ private constructor(
         private const val THERMAL_ENABLED = "thermal_enabled"
 
         private const val THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig"
-        private const val THERMAL_STATE_DEFAULT = "19" // thermal-mgame.conf, same as init at boot
+        private const val THERMAL_STATE_DEFAULT = "0" // thermal-normal.conf, same as init at boot
 
         private val DEFAULT_VALUE = ThermalState.values().joinToString(":") { "${it.prefix}," }
 
