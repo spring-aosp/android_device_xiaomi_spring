@@ -1,4 +1,4 @@
-# Unpinned firmware from spring-user 16 BP2A.250605.031.A3 16OS3.1.261203.225419201.QCPEGL.S release-keys
+# Unpinned firmware from spring-user 17 CP2A.260605.016 17OS4.0.261214.230018092.QCPEGL.S release-keys
 
 abl.img;AB
 bluetooth.img;AB

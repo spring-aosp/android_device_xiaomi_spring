@@ -1,4 +1,4 @@
-# Unpinned blobs from spring-user 16 BP2A.250605.031.A3 16OS3.1.261203.225419201.QCPEGL.S release-keys
+# Unpinned blobs from spring-user 17 CP2A.260605.016 17OS4.0.261214.230018092.QCPEGL.S release-keys
 
 # ACDB
 vendor/etc/acdbdata/blair_qrd/QRD_acdb_cal.acdb
@@ -710,7 +710,7 @@ vendor/lib64/libhdr_stub.so
 vendor/lib64/libhdr_tm.so
 
 # Display (HWC)
-system_ext/lib64/vendor.xiaomi.hardware.display.mihwcextension-V2-ndk.so
+system_ext/lib64/vendor.xiaomi.hardware.display.mihwcextension-V3-ndk.so
 vendor/bin/hw/vendor.qti.hardware.display.composer-service;DISABLE_DEPS
 vendor/bin/qdcmss
 vendor/etc/init/qdcmss.rc
@@ -1158,7 +1158,6 @@ vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0.so
 
 # Media
 system_ext/lib64/libmmosal.so
-system_ext/lib64/libmmparser_lite.so
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
 vendor/bin/hw/vendor.qti.media.c2audio@1.0-service
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
@@ -1345,7 +1344,7 @@ vendor/etc/init/init.qti.qcv.rc
 # QESDK
 system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml
 system_ext/lib64/libqesdk_ndk_platform.qti.so
-system_ext/lib64/vendor.qti.qesdhalaidl-V2-ndk.so
+system_ext/lib64/vendor.qti.qesdhalaidl-V3-ndk.so
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqti-qesdk-secure.so
 vendor/lib64/vendor.qti.qesdhal@1.0.so
@@ -1415,7 +1414,6 @@ product/framework/uimgbalibrary.jar
 product/framework/uimgbamanagerlibrary.jar
 product/framework/uimservicelibrary.jar
 system/etc/sysconfig/qti_whitelist.xml
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/qti_permissions.xml
 system_ext/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml
@@ -1441,7 +1439,7 @@ system_ext/lib64/lib-imsvideocodec.so
 system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
-system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
+system_ext/lib64/libSurfaceUtil_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libSurfaceUtil_jni.so
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
@@ -1918,10 +1916,6 @@ vendor/lib64/vendor.qti.hardware.qteeconnector-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 
 # Trusted User Interface
-vendor/bin/hw/vendor.qti.hardware.trustedui-aidl-service-qti
-vendor/etc/init/vendor.qti.hardware.trustedui-aidl-service-qti.rc
-vendor/etc/vintf/manifest/vendor.qti.hardware.trustedui-aidl-service.xml
-vendor/lib64/libTrustedInputAIDL.so
 vendor/lib64/libTrustedUIAIDL.so
 vendor/lib64/libTxPwrJni.so
 vendor/lib64/libloadtrusteduiapp.so
@@ -1957,6 +1951,9 @@ vendor/lib64/libcert_parse.wpa_s.so
 vendor/lib64/vendor.qti.hardware.wigig.netperftuner@1.0.so
 vendor/lib64/vendor.xiaomi.hardware.wifi.hostapd-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.wifi.supplicant-V1-ndk.so
+
+# Media - from spring OS3.0.306.0.WOUMIXM, needed by libwfdmmsink
+system_ext/lib64/libmmparser_lite.so|ef94ae07ad3a8484540a55d6aad9dd7b3bd4b060
 
 # WiFi Display (system) - from marvel_g A171WEH.20
 system/framework/WfdCommon.jar;BOOT_JAR|27251f8421652af8abffb1f3fd9449fe0ec64ee5|6d1f1d953c48a414e978263256e2ed3aec1580b7
